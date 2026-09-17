@@ -47,6 +47,7 @@ const PREC = {
   UMINUS: 24,                   // nonassoc
   SPLAT: 25,                    // nonassoc
   NOT: 26,                      // right
+  DOT: 27,                      // left
   HIGH: 30,                     // left
 };
 
@@ -315,11 +316,11 @@ module.exports = grammar({
       $.named_access,
     )),
 
-    named_access: $ => seq(
+    named_access: $ => prec.left(PREC.DOT, seq(
       $._expression,
       field('operator', '.'),
       choice($.name, $.type),
-    ),
+    )),
 
     // Lambda
 

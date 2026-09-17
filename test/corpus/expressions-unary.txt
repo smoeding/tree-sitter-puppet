@@ -22,3 +22,48 @@ $bar = -$asdf
     (unary
       (variable
         (name)))))
+
+================================================================================
+unary not expression with lambda
+================================================================================
+!$a.has_key(2)
+--------------------------------------------------------------------------------
+(manifest
+  (statement
+    (unary
+      (call_method_with_lambda
+        (call_method
+          (named_access
+            (variable
+              (name))
+            (name))
+          (argument_list
+            (argument
+              (number))))))))
+
+================================================================================
+unary not expression with function
+================================================================================
+if !defined(File[$certs_path]) {
+    $a = 1
+}
+--------------------------------------------------------------------------------
+(manifest
+  (statement
+    (if
+      (condition
+        (unary
+          (function_call
+            (name)
+            (argument_list
+              (argument
+                (type)
+                (access
+                  (access_element
+                    (variable
+                      (name)))))))))
+      (block
+        (statement
+          (variable
+            (name))
+          (number))))))
